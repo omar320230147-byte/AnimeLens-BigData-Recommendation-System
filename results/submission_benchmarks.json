@@ -1,0 +1,131 @@
+{
+  "run_id": "20261219T105812Z",
+  "cpu": [
+    {
+      "master": "local[1]",
+      "threads": 1,
+      "rows": 6337232,
+      "partitions": 16,
+      "startup_s": 3.5683118000160903,
+      "materialization_s": 10.60485320002772,
+      "runs_s": [
+        1.4119414000306278,
+        1.3325483000371605,
+        1.243434299947694
+      ],
+      "median_s": 1.3325483000371605,
+      "rows_per_s": 4755724.051295758,
+      "signature": "58ed43c4d17ce53c4319813b3836fb179c7b1f298b18a319a567c88a13f3a170",
+      "speedup": 1.0,
+      "efficiency": 1.0
+    },
+    {
+      "master": "local[2]",
+      "threads": 2,
+      "rows": 6337232,
+      "partitions": 16,
+      "startup_s": 3.0838000999065116,
+      "materialization_s": 6.437545199994929,
+      "runs_s": [
+        0.8540621999418363,
+        0.8134864999447018,
+        0.7650546999648213
+      ],
+      "median_s": 0.8134864999447018,
+      "rows_per_s": 7790211.6389525635,
+      "signature": "58ed43c4d17ce53c4319813b3836fb179c7b1f298b18a319a567c88a13f3a170",
+      "speedup": 1.6380705766201933,
+      "efficiency": 0.8190352883100966
+    },
+    {
+      "master": "local[4]",
+      "threads": 4,
+      "rows": 6337232,
+      "partitions": 16,
+      "startup_s": 3.064308200031519,
+      "materialization_s": 5.242886199965142,
+      "runs_s": [
+        0.6442869000602514,
+        0.5662785000167787,
+        0.5111567999701947
+      ],
+      "median_s": 0.5662785000167787,
+      "rows_per_s": 11191016.434161335,
+      "signature": "58ed43c4d17ce53c4319813b3836fb179c7b1f298b18a319a567c88a13f3a170",
+      "speedup": 2.3531677434295624,
+      "efficiency": 0.5882919358573906
+    },
+    {
+      "master": "local[8]",
+      "threads": 8,
+      "rows": 6337232,
+      "partitions": 16,
+      "startup_s": 3.1285542000550777,
+      "materialization_s": 4.678069000015967,
+      "runs_s": [
+        0.5388449999736622,
+        0.5068216999061406,
+        0.45132220000959933
+      ],
+      "median_s": 0.5068216999061406,
+      "rows_per_s": 12503868.719854746,
+      "signature": "58ed43c4d17ce53c4319813b3836fb179c7b1f298b18a319a567c88a13f3a170",
+      "speedup": 2.6292250317694332,
+      "efficiency": 0.32865312897117915
+    }
+  ],
+  "storage": [
+    {
+      "format": "CSV",
+      "bytes": 101995519,
+      "files": 16,
+      "rows": 6337232,
+      "partitions": 16,
+      "compression": "none",
+      "read_runs_s": [
+        2.680623900028877,
+        2.617883799946867,
+        2.6006027999101207
+      ],
+      "read_median_s": 2.617883799946867,
+      "aggregation_runs_s": [
+        0.5520233000861481,
+        0.5038620999548584,
+        0.4960074000991881
+      ],
+      "aggregation_median_s": 0.5038620999548584,
+      "startup_s": 3.048152899951674,
+      "signature": "58ed43c4d17ce53c4319813b3836fb179c7b1f298b18a319a567c88a13f3a170"
+    },
+    {
+      "format": "PARQUET",
+      "bytes": 22369851,
+      "files": 16,
+      "rows": 6337232,
+      "partitions": 16,
+      "compression": "Snappy",
+      "read_runs_s": [
+        1.1045384000753984,
+        1.1973755999933928,
+        1.1364682000130415
+      ],
+      "read_median_s": 1.1364682000130415,
+      "aggregation_runs_s": [
+        0.5260939999716356,
+        0.494982699980028,
+        0.544665899942629
+      ],
+      "aggregation_median_s": 0.5260939999716356,
+      "startup_s": 3.048152899951674,
+      "signature": "58ed43c4d17ce53c4319813b3836fb179c7b1f298b18a319a567c88a13f3a170"
+    }
+  ],
+  "warmups": 1,
+  "repetitions": 3,
+  "source": "data/processed/clean",
+  "operation": "Group by anime_id and compute count and mean rating",
+  "spark": "3.5.7",
+  "driver_memory": "2g",
+  "shuffle_partitions": 16,
+  "adaptive_execution": false
+}
